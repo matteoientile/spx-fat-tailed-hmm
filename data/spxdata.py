@@ -16,7 +16,7 @@ def fetch_and_prep_spx(
     Args:
         ticker (str, optional): financial product ticker. Defaults to "^GSPC".
         start_date (str, optional): Defaults to "2005-01-01".
-        end_date (str, optional): . Defaults to "2023_01_01".
+        end_date (str, optional): . Defaults to "2026_01_01".
         split_date (str, optional): starting Test split date. Defaults to "2024_01_01".
         output_dir (str, optional): where to save data. Defaults to "data".
 
@@ -37,8 +37,12 @@ def fetch_and_prep_spx(
     df = raw[["Close"]].rename(columns={"Close" : "close"}).dropna() # rename col 
     df.index.name = "date" #set index
 
-    # Compute daily log-returns (%)
-    df["log_return_pct"] = 100 * np.log(df["close"]/df["close"].shift(1))
+    # Compute daily log-returns log(S_{t}/S_{t-1})*100
+    df["log_returns"] = np.log(df["close"]).diff()
+
+    # Compute simple returns (in terms of % variation)
+    df["returns"] = df["close"].pct_change(periods=1)
+
     df = df.dropna()
 
     # Train/Test split
@@ -55,7 +59,7 @@ def fetch_and_prep_spx(
 
     print(f"Saved Train: {len(train_df)} obs ({train_df.index.min().date()} -> {train_df.index.max().date()})")
     print(f"Saved Test:  {len(test_df)} obs ({test_df.index.min().date()} -> {test_df.index.max().date()})")
-    print(f"Train Excess Kurtosis: {train_df['log_return_pct'].kurt():.2f} (Gaussian = 0.00)")
+    print(f"Train Excess Kurtosis: {train_df['returns'].kurt():.2f} (Gaussian = 0.00)")
 
     return train_df, test_df
 
