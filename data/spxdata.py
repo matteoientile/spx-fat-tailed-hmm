@@ -7,7 +7,7 @@ def fetch_and_prep_spx(
         ticker: str = "^GSPC",
         start_date: str = "2005-01-01",
         end_date: str = "2026-01-01",
-        split_date: str = "2024-01-01",
+        split_date: str = "2019-01-01",
         output_dir: str = "data"
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
