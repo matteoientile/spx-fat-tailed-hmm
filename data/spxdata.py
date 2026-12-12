@@ -5,7 +5,7 @@ import numpy as np
 
 def fetch_and_prep_spx(
         ticker: str = "^GSPC",
-        start_date: str = "2005-01-01",
+        start_date: str = "1980-01-01",
         end_date: str = "2026-01-01",
         split_date: str = "2019-01-01",
         output_dir: str = "data"
@@ -15,9 +15,9 @@ def fetch_and_prep_spx(
 
     Args:
         ticker (str, optional): financial product ticker. Defaults to "^GSPC".
-        start_date (str, optional): Defaults to "2005-01-01".
+        start_date (str, optional): Defaults to "1980-01-01".
         end_date (str, optional): . Defaults to "2026_01_01".
-        split_date (str, optional): starting Test split date. Defaults to "2024_01_01".
+        split_date (str, optional): starting Test split date. Defaults to "2019-01-01".
         output_dir (str, optional): where to save data. Defaults to "data".
 
     Returns:
@@ -37,7 +37,7 @@ def fetch_and_prep_spx(
     df = raw[["Close"]].rename(columns={"Close" : "close"}).dropna() # rename col 
     df.index.name = "date" #set index
 
-    # Compute daily log-returns log(S_{t}/S_{t-1})*100
+    # Compute daily log-returns log(S_{t}/S_{t-1})
     df["log_returns"] = np.log(df["close"]).diff()
 
     # Compute simple returns (in terms of % variation)
